@@ -1,21 +1,20 @@
 {
-  "name": "Loop \u2014 The Recommerce Emporium",
+  "id": "./",
+  "name": "Loop — The Recommerce Emporium",
   "short_name": "Loop",
-  "description": "A playful recommerce browsing demo. Browse second-life stories without spending a cent.",
+  "description": "Everything is Someone Else’s Story.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4efe6",
-  "theme_color": "#21152b",
   "icons": [
     {
-      "src": "loop-icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "loop-icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
