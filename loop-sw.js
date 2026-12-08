@@ -1,5 +1,5 @@
-const CACHE_NAME = "loop-shell-v2";
-const APP_ROOT = new URL("/loop/", self.location.origin).pathname;
+const CACHE_NAME = "loop-shell-v3";
+const APP_ROOT = "/loop/";
 const APP_FILES = [
   "/loop/",
   "/loop/index.html",
@@ -7,7 +7,8 @@ const APP_FILES = [
   "/loop/icon-192.png",
   "/loop/icon-512.png",
   "/loop/apple-touch-icon.png",
-  "/loop/favicon-32.png"
+  "/loop/favicon-32.png",
+  "/loop/loop-icon.ico"
 ];
 
 self.addEventListener("install", (event) => {
@@ -33,11 +34,10 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Never intercept API calls or requests outside the Loop folder.
+  // Only handle same-origin requests inside /loop/. Leave Worker API calls alone.
   if (url.origin !== self.location.origin || !url.pathname.startsWith(APP_ROOT)) return;
   if (request.method !== "GET") return;
 
-  // For page navigation, prefer the network and fall back to Loop's cached shell.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).then((response) => {
@@ -53,7 +53,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets: cache first, then network and update the cache.
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
