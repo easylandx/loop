@@ -248,7 +248,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>(
    PK (pk_...) is a publishable key: it only identifies this app in the sign-in flow and is NEVER sent to the worker.
    The visitor's own sk_ key comes back in the URL fragment, is kept only in this browser and is sent as
    "Authorization: Bearer sk_..." to the worker (/chat, /products, /reviews). No sk_ key is ever embedded in this file. */
-const PK='pk_jhaKLkSrqX3HFSzF',SKRE=/^sk_[A-Za-z0-9_-]+$/,SKN='lo-sk';let SKMEM='';
+const PK='pk_ByDsqOA7YBZNUrc6',SKRE=/^sk_[A-Za-z0-9_-]+$/,SKN='lo-sk';let SKMEM='';
 const getKey=()=>{let k='';try{k=localStorage.getItem(SKN)||''}catch(e){}k=k||SKMEM;return SKRE.test(k)?k:''};
 const setKey=k=>{SKMEM=k||'';try{k?localStorage.setItem(SKN,k):localStorage.removeItem(SKN)}catch(e){}};
 const appUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
